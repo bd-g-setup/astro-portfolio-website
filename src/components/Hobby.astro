@@ -12,7 +12,7 @@ const { hobby, description, link, link_title } = Astro.props;
 <li class="hobby-card">
 	<h3>{hobby}</h3>
 	<p>
-		{description}
+		{description}{" "}
 		{link && <a href={link} target="_blank" rel="noopener">{link_title}</a>}
 	</p>
 </li>
