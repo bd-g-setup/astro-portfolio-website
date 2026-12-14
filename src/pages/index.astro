@@ -1,0 +1,299 @@
+---
+import Home from "../layouts/Home.astro";
+import Section from "../components/Section.astro";
+import Experience from "../components/Experience.astro";
+import Hobby from "../components/Hobby.astro";
+
+const highlights = [
+	"Led the consolidation of Deepgram's speech AI codebase into a single monorepo, making cross-team development and shipping faster and smoother.",
+	"Co-designed and shipped the Flux TTS API, a next-generation streaming text-to-speech platform powering real-time voice agents in many languages.",
+	"Architecting a continuous deployment system that takes merged code to production in hours instead of weeks.",
+	"Own public API design reviews, moving key product decisions earlier in the development cycle.",
+];
+
+const experience = [
+	{
+		company: "Deepgram",
+		position: "Tech Lead Manager",
+		date_range: "Oct 2025 – Present",
+		description:
+			"Leading the team that designs, builds, and scales Deepgram's low-latency Voice AI inference services — speech-to-text, text-to-speech, and voice agents.",
+	},
+	{
+		company: "Deepgram",
+		position: "Senior Software Engineer, Backend",
+		date_range: "Jan 2025 – Oct 2025",
+	},
+	{
+		company: "Deepgram",
+		position: "Senior Applied Engineer",
+		date_range: "Feb 2024 – Jan 2025",
+	},
+	{
+		company: "Deepgram",
+		position: "Applied Engineer",
+		date_range: "May 2023 – Feb 2024",
+	},
+];
+
+const hobbies = [
+	{
+		hobby: "Sports",
+		description:
+			"I have many favorites: football, wrestling, tennis, disc golf, Spikeball, Ultimate, and basketball",
+	},
+	{
+		hobby: "Hiking & Climbing",
+		description:
+			"My favorites so far are Angel's Landing in Zion's National Park and Ancient Art tower in Moab, UT",
+	},
+	{
+		hobby: "Languages",
+		description:
+			"I've forgotten most of my Spanish, am fluent in Tagalog, and once took a year-long stab at Mandarin",
+	},
+	{
+		hobby: "Reading",
+		description:
+			"I've picked the habit back up in 2021. I'm on pace for a book per week for the entire year.",
+		link: "https://www.goodreads.com/user/show/129170789-brent-george",
+		link_title: "(Goodreads)",
+	},
+	{
+		hobby: "Movies & TV Shows",
+		description:
+			"The Office, Friends, Modern Family, the basics are all hits in our house",
+	},
+];
+---
+
+<Home title="Brent George">
+	<section class="hero">
+		<h1>Brent George</h1>
+		<p class="role">
+			Tech Lead Manager at
+			<a href="https://deepgram.com" target="_blank" rel="noopener">Deepgram</a>
+		</p>
+		<p class="tagline">Problem solver · life-long learner</p>
+	</section>
+
+	<section class="about">
+		<p>
+			I enjoy tackling difficult problems wherever I can find them. I like the
+			challenge, the growth, the roadblocks, the feeling when you're stumped, and
+			the feeling when you break through.
+		</p>
+		<p>
+			That drive pulled me into the world of computers. My first semester of
+			college, I took an Intro to Programming class and was hooked on the idea of
+			leveraging computing to solve the most difficult problems there are. I
+			graduated from Brigham Young University with a degree in Computer
+			Engineering and earned a Master's degree in Computer Science and Engineering
+			at the University of Michigan.
+		</p>
+		<p>
+			Today I lead a team at Deepgram building the company's low-latency Voice AI
+			inference services: the Flux STT and Flux TTS APIs, and voice agents. As AI
+			is rapidly becoming more accessible to the general population, I am
+			thrilled to have a role centered on making Deepgram products work seamlessly
+			and efficiently for varied use cases serving diverse communities.
+		</p>
+		<blockquote>
+			"When nothing seems to help, I go and look at a stonecutter hammering away
+			at his rock perhaps a hundred times without as much as a crack showing in
+			it. Yet at the hundred and first blow it will split in two, and I know it
+			was not that blow that did it, but all that had gone before." — Jacob Riis
+		</blockquote>
+	</section>
+
+	<Section id="work" label="Recent work">
+		<ul class="highlights">
+			{highlights.map((highlight) => <li>{highlight}</li>)}
+		</ul>
+	</Section>
+
+	<Section id="experience" label="Experience">
+		<ul class="timeline">
+			{experience.map((role) => <Experience {...role} />)}
+		</ul>
+		<p class="earlier">
+			<strong>Earlier:</strong> Goldman Sachs · Navitaire (Amadeus) · Utah
+			Underwater Robotics · BYU Configurable Computing Lab · Select Bankcard ·
+			Scalar, LLC (2019 – 2022)
+		</p>
+	</Section>
+
+	<Section id="hobbies" label="Hobbies">
+		<ul class="hobbies">
+			{hobbies.map((hobby) => <Hobby {...hobby} />)}
+		</ul>
+	</Section>
+
+	<Section id="contact" label="Contact">
+		<div class="contact-links">
+			<a class="pill" href="mailto:contact@brentdgeorge.com">Email</a>
+			<a class="pill" href="https://www.github.com/bd-g" target="_blank" rel="noopener">GitHub</a>
+			<a class="pill" href="https://www.linkedin.com/in/brent-d-george/" target="_blank" rel="noopener">LinkedIn</a>
+		</div>
+	</Section>
+</Home>
+
+<style>
+	/* Hero */
+	.hero {
+		position: relative;
+		padding: 4.5rem 0 0.5rem;
+		text-align: center;
+	}
+
+	.hero::before {
+		content: "";
+		position: absolute;
+		top: -1rem;
+		left: 50%;
+		transform: translateX(-50%);
+		width: min(680px, 92vw);
+		height: 340px;
+		background: radial-gradient(
+			closest-side,
+			rgba(56, 182, 255, 0.16),
+			rgba(58, 76, 237, 0.1) 55%,
+			transparent 78%
+		);
+		filter: blur(12px);
+		z-index: -1;
+		pointer-events: none;
+	}
+
+	.hero h1 {
+		margin: 0;
+		font-size: clamp(2.6rem, 7vw, 4.2rem);
+		font-weight: 800;
+		letter-spacing: -0.035em;
+		line-height: 1.05;
+		background: linear-gradient(100deg, #ffffff 20%, #8ed2ff 55%, #38b6ff 90%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.role {
+		margin: 1rem 0 0;
+		font-size: 1.15rem;
+	}
+
+	.tagline {
+		margin: 0.4rem 0 0;
+		color: var(--muted);
+	}
+
+	/* About */
+	.about p {
+		color: var(--text-soft);
+		line-height: 1.7;
+	}
+
+	blockquote {
+		margin: 2.5rem 0 0;
+		padding: 0.25rem 0 0.25rem 1.25rem;
+		border-left: 2px solid var(--accent);
+		color: var(--muted);
+		font-style: italic;
+		line-height: 1.65;
+	}
+
+	/* Shared card treatment */
+	.highlights,
+	.hobbies {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 1rem;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	}
+
+	.highlights {
+		grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	}
+
+	.highlights li,
+	.hobby-card {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 16px;
+		transition:
+			transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+			border-color 0.3s ease,
+			box-shadow 0.3s ease;
+	}
+
+	.highlights li {
+		padding: 1.1rem 1.25rem;
+		color: var(--text-soft);
+		font-size: 0.95rem;
+		line-height: 1.6;
+	}
+
+	.highlights li:hover {
+		transform: translateY(-3px);
+		border-color: rgba(56, 182, 255, 0.45);
+		box-shadow: 0 12px 32px -16px var(--glow);
+	}
+
+	/* Experience timeline */
+	.timeline {
+		position: relative;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.timeline::before {
+		content: "";
+		position: absolute;
+		left: calc(0.3rem - 1px);
+		top: 0.8rem;
+		bottom: 2.5rem;
+		width: 2px;
+		background: linear-gradient(180deg, rgba(56, 182, 255, 0.55), rgba(56, 182, 255, 0.06));
+	}
+
+	.earlier {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.9rem;
+		line-height: 1.7;
+	}
+
+	.earlier strong {
+		color: var(--text-soft);
+	}
+
+	/* Contact pills */
+	.contact-links {
+		display: flex;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
+
+	.pill {
+		padding: 0.55rem 1.4rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		color: var(--text);
+		font-size: 0.95rem;
+		transition:
+			transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+			border-color 0.3s ease,
+			box-shadow 0.3s ease,
+			color 0.3s ease;
+	}
+
+	.pill:hover {
+		transform: translateY(-2px);
+		border-color: var(--accent);
+		color: var(--accent);
+		box-shadow: 0 8px 24px -12px var(--glow);
+	}
+</style>

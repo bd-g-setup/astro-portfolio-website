@@ -3,53 +3,76 @@ export interface Props {
 	company: string;
 	position: string;
 	date_range: string;
+	description?: string;
 }
 
-const { company, position, date_range } = Astro.props;
+const { company, position, date_range, description } = Astro.props;
 ---
 
-<li class="experience-card">
-	<div>
-		<h2 class="company-name">
-			{company}
-		</h2>
-		<h3>{position}</h3>
-		<h4>{date_range}</h4>
+<li class="timeline-item">
+	<div class="head">
+		<h3>
+			{position}
+			<span class="company">· {company}</span>
+		</h3>
+		<span class="dates">{date_range}</span>
 	</div>
+	{description && <p class="desc">{description}</p>}
 </li>
 <style>
-	.experience-card {
-		list-style: none;
+	.timeline-item {
+		position: relative;
+		padding: 0 0 2.25rem 2rem;
+	}
+
+	.timeline-item::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0.3rem;
+		width: 0.6rem;
+		height: 0.6rem;
+		border-radius: 50%;
+		background: var(--bg);
+		border: 2px solid var(--accent);
+		box-shadow: 0 0 0 4px rgba(56, 182, 255, 0.1);
+		transition: box-shadow 0.3s ease;
+	}
+
+	.timeline-item:hover::before {
+		box-shadow: 0 0 0 6px rgba(56, 182, 255, 0.18), 0 0 18px var(--glow);
+	}
+
+	.head {
 		display: flex;
-		padding: 0.25rem;
-		background-color: black;
-    color: #F6F6F6;
-		background-image: none;
-		background-size: 400%;
-		border-radius: 0.6rem;
-		background-position: 100%;
-		transition: background-position 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-		/* TODO: fix transition to be smooth */
-		transition: background-image 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-		box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		flex-wrap: wrap;
 	}
-	.company-name {
-		margin: 0;
-    text-align: left;
-		font-size: 1.25rem;
-	}
+
 	h3 {
-		font-size: 1.1rem;
-		color: #ddd;
-		margin: 0.2rem 0;
+		margin: 0;
+		font-size: 1.05rem;
+		font-weight: 600;
 	}
-	h4 {
-		font-size: 1rem;
-		color: #bbb;
-		margin-bottom: 0.5rem;
+
+	.company {
+		color: var(--muted);
+		font-weight: 500;
 	}
-	.experience-card:is(:hover, :focus-within) {
-		background-position: 0;
-		background-image: var(--accent-gradient);
+
+	.dates {
+		color: var(--muted);
+		font-size: 0.85rem;
+		white-space: nowrap;
+	}
+
+	.desc {
+		margin: 0.45rem 0 0;
+		max-width: 62ch;
+		color: var(--muted);
+		font-size: 0.95rem;
+		line-height: 1.6;
 	}
 </style>
